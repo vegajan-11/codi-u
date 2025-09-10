@@ -1,0 +1,95 @@
+<ion-menu contentId="members-content" side="start" menuId="membersMenu">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>Members Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+
+    <ion-list>
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/add-member" menuClose>
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          <ion-label>Add Member</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/members">
+          <ion-icon name="people-outline" slot="start"></ion-icon>
+          <ion-label>All Members</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/inactive-members">
+          <ion-icon name="remove-circle-outline" slot="start"></ion-icon>
+          <ion-label>Inactive Members</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <!-- 🎂 Birthday Celebrants -->
+      <ion-menu-toggle auto-hide="true">
+        <ion-item (click)="showBirthdayCelebrants()">
+          <ion-icon name="gift-outline" slot="start"></ion-icon>
+          <ion-label>Birthday Celebrants</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/export-members">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          <ion-label>Export Members</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="members-content">
+  <ion-header [translucent]="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button menu="membersMenu"></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Members</ion-title>
+    </ion-toolbar>
+
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <div class="searchbar-container" [class.hidden]="hideSearch">
+      <ion-searchbar placeholder="Search members" (ionInput)="updateSearch($event.target.value || '')">
+      </ion-searchbar>
+    </div>
+
+    <!-- 🎂 Filter chip appears only if filter is active -->
+    <div *ngIf="activeFilter === 'birthday'" class="chip-container">
+      <ion-chip color="primary">
+        <ion-label>Birthday Celebrants</ion-label>
+        <ion-icon name="close-circle" (click)="clearFilter()"></ion-icon>
+      </ion-chip>
+    </div>
+
+    <!-- Grid -->
+    <ion-content (ionScroll)="onScroll($event)" scrollEvents="true">
+      <ion-grid>
+        <ion-row>
+          @for (member of (filteredMembers$ | async); track member._id) {
+          <ion-col size="12" size-md="6" size-lg="4" size-xl="auto">
+            <app-member [member]="member"></app-member>
+          </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+
+      <!-- Floating Action Button
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button [routerLink]="['/tabs/add-member']">
+        <ion-icon name="add"></ion-icon>
+      </ion-fab-button>
+    </ion-fab> -->
+    </ion-content>
+  </ion-content>
+</div>

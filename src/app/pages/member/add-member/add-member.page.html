@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/members"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Add Member</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <form (ngSubmit)="saveMember()" #memberForm="ngForm">
+
+      <!-- Avatar Upload -->
+      <div class="avatar-container" (click)="onAvatarClick()">
+        <ion-avatar>
+          <img *ngIf="previewUrl; else placeholder" [src]="previewUrl" />
+          <ng-template #placeholder>
+            <ion-icon name="person-circle-outline"></ion-icon>
+          </ng-template>
+        </ion-avatar>
+        <p class="avatar-text">Tap to add photo</p>
+      </div>
+
+      <!-- Hidden File Input (Desktop) -->
+      <input
+        type="file"
+        accept="image/*"
+        #fileInput 
+        hidden
+        (change)="onFileSelected($event)"
+      />
+
+      <!-- Form Fields -->
+      <ion-list lines="full" class="ion-no-margin ion-no-padding">
+        <ion-item>
+          <ion-label position="floating">First Name</ion-label>
+          <ion-input [(ngModel)]="member.firstName" name="firstName" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Last Name</ion-label>
+          <ion-input [(ngModel)]="member.lastName" name="lastName" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label  position="floating">Gender</ion-label>
+          <ion-select [(ngModel)]="member.gender" name="gender" placeholder="Select" required>
+            <ion-select-option value="Male">Male</ion-select-option>
+            <ion-select-option value="Female">Female</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Date of Birth</ion-label>
+          <ion-input type="date" [(ngModel)]="member.dateOfBirth" name="dateOfBirth" required></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Nationality</ion-label>
+          <ion-select [(ngModel)]="member.nationality" name="nationality" required>
+            <ion-select-option value="Filipino">Filipino</ion-select-option>
+            <ion-select-option value="American">American</ion-select-option>
+            <ion-select-option value="Nigerian">Nigerian</ion-select-option>
+            <ion-select-option value="Indian">Indian</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Civil Status</ion-label>
+          <ion-select [(ngModel)]="member.civilStatus" name="civilStatus">
+            <ion-select-option value="Single">Single</ion-select-option>
+            <ion-select-option value="Married">Married</ion-select-option>
+            <ion-select-option value="Widow">Widow</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Address</ion-label>
+          <ion-textarea auto-grow [(ngModel)]="member.address" name="address" required></ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Contact Number</ion-label>
+          <ion-input type="tel" [(ngModel)]="member.contactNumber" name="contactNumber"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Occupation</ion-label>
+          <ion-input [(ngModel)]="member.occupation" name="occupation"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Skills</ion-label>
+          <ion-input [(ngModel)]="member.skills" name="skills"></ion-input>
+        </ion-item>
+      </ion-list>
+
+      <!-- Buttons -->
+      <div class="ion-padding">
+        <ion-button expand="block" type="submit" [disabled]="memberForm.invalid">
+          Save Member
+        </ion-button>
+        <ion-button expand="block" color="medium" type="button" (click)="resetForm(memberForm)">
+          Clear
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

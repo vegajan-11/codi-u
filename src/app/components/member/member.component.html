@@ -1,0 +1,46 @@
+@if (member) {
+<ion-card class="member-card" (click)="openMemberDetail(member)">
+  <ion-card-content>
+    <ion-grid>
+      <ion-row>
+        <!-- Photo -->
+        <ion-col size="auto" class="photo-col">
+          <!-- <ion-avatar class="avatar">
+              <img [src]="member.photoUrl || 'assets/avatar-placeholder.png'" alt="photo" />
+            </ion-avatar> -->
+
+          <!-- <ion-avatar class="avatar">
+  @if (member.photoUrl) {
+    <img [src]="member.photoUrl" alt="Profile photo" />
+  } @else {
+    <ion-icon name="person-circle-outline"></ion-icon>
+  }
+</ion-avatar> -->
+
+          <div class="avatar-wrapper">
+            <!-- Icon shown if no photo or while photo not loaded -->
+            @if (!photoLoaded || !member.photoUrl) {
+            <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
+            }
+
+            <!-- Profile photo (with fade-in) -->
+            @if (member.photoUrl) {
+            <img [src]="member.photoUrl" alt="Profile photo" [class.visible]="photoLoaded" (load)="photoLoaded = true"
+              (error)="photoLoaded = false" />
+            }
+          </div>
+        </ion-col>
+
+        <!-- Info -->
+        <ion-col size="auto" class="info-col">
+          <h2 class="member-name">{{ member.firstName }} {{ member.lastName }}</h2>
+         <p>{{ member.dateOfBirth | date:'mediumDate' }}</p>
+          <p class="meta">
+            {{ member.gender }} • {{ member.nationality }}
+          </p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card-content>
+</ion-card>
+}

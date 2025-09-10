@@ -1,0 +1,114 @@
+@if (member) {
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/members"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Member Detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Profile Card -->
+  <ion-card class="profile-card">
+    <ion-card-content class="ion-text-center">
+      <!-- Avatar with fallback + fade-in -->
+      <div class="avatar-wrapper">
+        @if (!photoLoaded || !member.photoUrl) {
+        <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
+        }
+
+        @if (member.photoUrl) {
+        <img [src]="member.photoUrl" alt="Profile Photo" [class.visible]="photoLoaded" (load)="photoLoaded = true"
+          (error)="photoLoaded = false" />
+        }
+      </div>
+
+
+      <!-- Name & Basic Info -->
+      <h2 class="name">{{ member.firstName }} {{ member.lastName }}</h2>
+      <!-- Personal Information Section -->
+      <div>
+        <hr>
+        <hr>
+        <hr>
+        <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
+          Personal Information
+        </h2>
+        <div class="space-y-2">
+          <app-info-row label="Date of Birth" [value]="member.dateOfBirth" type="date"></app-info-row>
+          <app-info-row label="Age" [value]="getAge(member.dateOfBirth) + ' y/o'"></app-info-row>
+          <app-info-row label="Nationality" [value]="member.nationality"></app-info-row>
+          <app-info-row label="Gender" [value]="member.gender"></app-info-row>
+          <app-info-row label="Civil Status" [value]="member.civilStatus"></app-info-row>
+          <app-info-row label="Address" [value]="member.address"></app-info-row>
+          <app-info-row label="Contact Number" [value]="member.contactNumber"></app-info-row>
+        </div>
+      </div>
+
+      <hr>
+      <hr>
+      <hr>
+
+      <!-- Church Info Section -->
+      <div>
+        <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
+          Church Info
+        </h2>
+        <div class="space-y-2">
+          <app-info-row label="Baptism Date" [value]="member.baptismDate" type="date"></app-info-row>
+          <app-info-row label="Membership Date" [value]="member.membershipDate" type="date"></app-info-row>
+          <app-info-row label="Ministry" [value]="member.ministry"></app-info-row>
+          <app-info-row label="Care Group" [value]="member.careGroup"></app-info-row>
+          <app-info-row label="Roles" [value]="member.roles"></app-info-row>
+        </div>
+      </div>
+
+
+      <hr>
+      <hr>
+      <hr>
+      <!-- Participation Section -->
+      <div>
+        <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
+          Participation
+        </h2>
+        <div class="space-y-2">
+          <app-info-row label="Occupation" [value]="member.occupation"></app-info-row>
+          <app-info-row label="Skills" [value]="member.skills"></app-info-row>
+          <app-info-row label="Volunteer Interests" [value]="member.volunteerInterests"></app-info-row>
+        </div>
+      </div>
+
+
+      <hr>
+      <hr>
+      <hr>
+      <!-- Admin Section -->
+      <div>
+        <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
+          Admin
+        </h2>
+        <div class="space-y-2">
+          <app-info-row label="Notes" [value]="member.notes"></app-info-row>
+          <app-info-row label="Status" [value]="member.isActive" type="boolean"></app-info-row>
+        </div>
+      </div>
+      <hr>
+
+      <!-- Action Icons -->
+      <div class="action-icons">
+        <ion-button fill="clear" (click)="openMemberEdit(member)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" color="danger" (click)="deleteMember()">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+}

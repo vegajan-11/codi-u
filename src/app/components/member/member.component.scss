@@ -1,0 +1,91 @@
+.member-card {
+//   min-width: 280px; 
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--ion-color-dark);
+  }
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+}
+
+.member-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; // adjust depending on card width
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallback-icon {
+  font-size: 64px; 
+  color: var(--ion-color-medium);
+}
+
+img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 50%;
+
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out; /* smooth fade */
+}
+
+img.visible {
+  opacity: 1;
+}
+
+
+// .avatar {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   background: #f4f4f4;
+
+//   ion-icon {
+//     font-size: 2rem;
+//     color: #666;
+//   }
+// }
+
+// .photo-col{
+//     margin-right: 5px;
+// }
