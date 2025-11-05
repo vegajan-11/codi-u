@@ -1,0 +1,68 @@
+ion-header ion-toolbar{
+    --ion-toolbar-background: var(--ion-color-primary);
+    --ion-toolbar-text-color: #ffffff;
+}
+
+ion-header ion-title, ion-buttons {
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.caregroup-card {
+//   min-width: 280px; 
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ion-color-medium);
+  }
+
+  .meta {
+    font-size: 0.8rem;
+    color: var(--ion-color-dark);
+  }
+
+  ion-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+}
+
+.searchbar-container {
+  overflow: hidden;              /* ensures smooth collapse */
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 70px;              /* enough to fit the searchbar */
+  opacity: 1;
+}
+
+.searchbar-container.hidden {
+  max-height: 0;                 /* collapses completely */
+  opacity: 0;
+}
+
+ion-searchbar {
+   --background: rgba(255, 255, 255, 0.15);
+  --color: #000;
+  --placeholder-color: #666;
+  --icon-color: #666;
+  --clear-button-color:  #666;
+  --border-radius: 50px;
+  --margin: 8px;
+}

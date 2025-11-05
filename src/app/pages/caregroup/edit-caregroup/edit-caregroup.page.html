@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/caregroups"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Edit Caregroup</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-container">
+    <ion-card *ngIf="caregroup">
+      <ion-card-content>
+        <form #caregroupForm="ngForm" (ngSubmit)="saveCaregroup(caregroupForm)">
+          <ion-list lines="none">
+            <ion-item>
+              <ion-input [(ngModel)]="caregroup.groupName" name="caregroupName" label="Caregroup Name"
+                label-placement="floating" required></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-textarea [(ngModel)]="caregroup.leader" name="leader" label="Leader"
+                label-placement="floating"></ion-textarea>
+            </ion-item>
+          </ion-list>
+          <div class="ion-padding">
+            <ion-button expand="block" type="submit" [disabled]="caregroupForm.invalid || isSaving">
+              Save Changes
+            </ion-button>
+            <ion-button expand="block" color="medium" type="button" (click)="cancel()">
+              Cancel
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Assign RFID</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input
+    #rfidInput
+    [(ngModel)]="rfidCode"
+    placeholder="Scan or enter RFID"
+    (keyup.enter)="addRFID()">
+  </ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="addRFID()">Add RFID</ion-button>
+
+@if (assignedRfids.length > 0) {
+  <ion-list>
+    <ion-list-header>Assigned RFIDs</ion-list-header>
+    @for (r of assignedRfids; track r.code) {
+      <ion-item>
+        <ion-label>{{ r.code }}</ion-label>
+        <ion-button color="danger" fill="clear" slot="end" (click)="removeRFID(r.code)">
+          Remove
+        </ion-button>
+      </ion-item>
+    }
+  </ion-list>
+} @else {
+  <ion-list>
+    <ion-item>
+      <ion-label>No RFIDs assigned yet</ion-label>
+    </ion-item>
+  </ion-list>
+}
+
+
+</ion-content>

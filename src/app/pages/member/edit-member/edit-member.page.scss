@@ -101,7 +101,7 @@ ion-item-divider ion-label {
   font-size: 0.95rem;
   color: var(--ion-color-primary);
   letter-spacing: 0.5px;
-  text-transform: uppercase;
+  text-transform: capitalize;
 }
 
 .avatar-wrapper {

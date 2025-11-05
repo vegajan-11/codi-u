@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/caregroups"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Caregroup Details</ion-title>
+    <ion-buttons slot="end">
+        <ion-button fill="clear" (click)="openMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Popover template -->
+<ion-popover #popover>
+  <ng-template>
+    <ion-list>
+      <ion-item button (click)="edit(); popover.dismiss()">Edit caregroup</ion-item>
+      <ion-item button (click)="delete(); popover.dismiss()">Delete caregroup</ion-item>
+    </ion-list>
+  </ng-template>
+</ion-popover>
+
+  @if (caregroup) {
+  <ion-card class="profile-card">
+    <ion-card-header>
+      <ion-card-title>{{ caregroup.groupName }}</ion-card-title>
+      <ion-card-subtitle>
+        {{ caregroup.leader }}
+      </ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+  }
+
+ 
+</ion-content>

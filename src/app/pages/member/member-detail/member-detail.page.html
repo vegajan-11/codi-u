@@ -5,30 +5,44 @@
       <ion-back-button defaultHref="/tabs/members"></ion-back-button>
     </ion-buttons>
     <ion-title>Member Detail</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="openMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
+  <!-- Popover template -->
+  <ion-popover #popover>
+    <ng-template>
+      <ion-list>
+        <ion-item button (click)="edit(); popover.dismiss()">Edit Member</ion-item>
+        <ion-item button (click)="delete(); popover.dismiss()">Delete Member</ion-item>
+        <ion-item button (click)="assignRFID(); popover.dismiss()">Assign RFID</ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
 
   <!-- Profile Card -->
   <ion-card class="profile-card">
     <ion-card-content class="ion-text-center">
-      <!-- Avatar with fallback + fade-in -->
-      <div class="avatar-wrapper">
-        @if (!photoLoaded || !member.photoUrl) {
-        <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
-        }
+      <!-- Avatar -->
 
-        @if (member.photoUrl) {
-        <img [src]="member.photoUrl" alt="Profile Photo" [class.visible]="photoLoaded" (load)="photoLoaded = true"
-          (error)="photoLoaded = false" />
-        }
+      <div class="avatar-wrapper">
+
+        <img *ngIf="member.photoBase64" [src]="member.photoBase64" alt="Profile photo" [class.visible]="photoLoaded"
+          (load)="photoLoaded = true" (error)="photoLoaded = false" />
+        <ion-icon *ngIf="!member.photoBase64 && !photoLoaded" name="person-circle-outline"
+          class="fallback-icon"></ion-icon>
+
       </div>
 
+      <!-- Name -->
+      <ion-label class="name">{{ member.firstName }} {{ member.lastName }}</ion-label>
 
-      <!-- Name & Basic Info -->
-      <h2 class="name">{{ member.firstName }} {{ member.lastName }}</h2>
-      <!-- Personal Information Section -->
+      <!-- Personal Information -->
       <div>
         <hr>
         <hr>
@@ -36,7 +50,7 @@
         <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
           Personal Information
         </h2>
-        <div class="space-y-2">
+        <div class="space-y-1">
           <app-info-row label="Date of Birth" [value]="member.dateOfBirth" type="date"></app-info-row>
           <app-info-row label="Age" [value]="getAge(member.dateOfBirth) + ' y/o'"></app-info-row>
           <app-info-row label="Nationality" [value]="member.nationality"></app-info-row>
@@ -51,7 +65,7 @@
       <hr>
       <hr>
 
-      <!-- Church Info Section -->
+      <!-- Church Info -->
       <div>
         <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
           Church Info
@@ -60,16 +74,16 @@
           <app-info-row label="Baptism Date" [value]="member.baptismDate" type="date"></app-info-row>
           <app-info-row label="Membership Date" [value]="member.membershipDate" type="date"></app-info-row>
           <app-info-row label="Ministry" [value]="member.ministry"></app-info-row>
-          <app-info-row label="Care Group" [value]="member.careGroup"></app-info-row>
+          <app-info-row label="Care Group" [value]="member.caregroup"></app-info-row>
           <app-info-row label="Roles" [value]="member.roles"></app-info-row>
         </div>
       </div>
 
+      <hr>
+      <hr>
+      <hr>
 
-      <hr>
-      <hr>
-      <hr>
-      <!-- Participation Section -->
+      <!-- Participation -->
       <div>
         <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
           Participation
@@ -81,11 +95,11 @@
         </div>
       </div>
 
+      <hr>
+      <hr>
+      <hr>
 
-      <hr>
-      <hr>
-      <hr>
-      <!-- Admin Section -->
+      <!-- Admin -->
       <div>
         <h2 class="text-sm text-muted-foreground mb-3 tracking-wide uppercase">
           Admin
@@ -96,19 +110,7 @@
         </div>
       </div>
       <hr>
-
-      <!-- Action Icons -->
-      <div class="action-icons">
-        <ion-button fill="clear" (click)="openMemberEdit(member)">
-          <ion-icon name="create-outline"></ion-icon>
-        </ion-button>
-        <ion-button fill="clear" color="danger" (click)="deleteMember()">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </div>
-
     </ion-card-content>
   </ion-card>
-
 </ion-content>
 }

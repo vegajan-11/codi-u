@@ -8,76 +8,86 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <div class="avatar-wrapper" (click)="fileInput.click()">
-  @if (previewUrl || member?.photoUrl) {
-    <img
-      [src]="previewUrl || member?.photoUrl"
-      alt="Profile Photo"
-      class="avatar"
-    />
-  } @else {
-    <ion-icon name="person-circle-outline" class="avatar-placeholder"></ion-icon>
+
+<ion-content>
+<div class="avatar-wrapper"  (click)="selectPhoto()">
+  <!-- Show icon until the photo has successfully loaded -->
+  @if (!photoLoaded) {
+    <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
+  }
+
+  @if (avatarUrl) {
+    <img [src]="avatarUrl"
+         alt="Profile Photo"
+         (load)="photoLoaded = true"
+         (error)="photoLoaded = false"
+         [class.visible]="photoLoaded" />
   }
 </div>
 
-<input
-  type="file"
-  accept="image/*"
-  #fileInput
-  style="display:none"
-  (change)="onFileSelected($event)"
-/>
+
+  <!-- Popover template -->
+  <ion-popover #popover>
+    <ng-template>
+      <ion-list>
+        <ion-item button (click)="updateMember(); popover.dismiss()">Edit</ion-item>
+        <ion-item button (click)="updateMember(); popover.dismiss()">Delete</ion-item>
+        <ion-item button (click)="updateMember(); popover.dismiss()">Share</ion-item>
+      </ion-list>
+    </ng-template>
+  </ion-popover>
+
+  <input type="file" accept="image/*" #fileInput style="display:none" (change)="onFileSelected($event)" />
 
   <div class="form-container">
     <form (ngSubmit)="updateMember()" #editForm="ngForm">
       <ion-list lines="full" class="ion-no-margin ion-no-padding">
-          <ion-item-divider>
-        <ion-label>Basic Info</ion-label>
-      </ion-item-divider>
+        <ion-item-divider>
+          <ion-label>Basic Info</ion-label>
+        </ion-item-divider>
         <!-- First Name -->
         <ion-item>
-          <ion-label position="floating">First Name <span class="required">*</span></ion-label>
-          <ion-input [(ngModel)]="member.firstName" name="firstName" required></ion-input>
+          <ion-input [(ngModel)]="member.firstName" name="firstName" label="First Name" label-placement="floating"
+            required></ion-input>
         </ion-item>
         @if (editForm.submitted && !member.firstName) {
-          <ion-text color="danger" class="error-text">First Name is required</ion-text>
+        <ion-text color="danger" class="error-text">First Name is required</ion-text>
         }
 
         <!-- Last Name -->
         <ion-item>
-          <ion-label position="floating">Last Name <span class="required">*</span></ion-label>
-          <ion-input [(ngModel)]="member.lastName" name="lastName" required></ion-input>
+          <ion-input [(ngModel)]="member.lastName" name="lastName" label="Last Name" label-placement="floating"
+            required></ion-input>
         </ion-item>
         @if (editForm.submitted && !member.lastName) {
-          <ion-text color="danger" class="error-text">Last Name is required</ion-text>
+        <ion-text color="danger" class="error-text">Last Name is required</ion-text>
         }
 
         <!-- Gender -->
         <ion-item>
-          <ion-label  position="floating">Gender <span class="required">*</span></ion-label>
-          <ion-select [(ngModel)]="member.gender" name="gender" placeholder="Select" required>
+          <ion-select [(ngModel)]="member.gender" name="gender" placeholder="Select" label="Gender"
+            label-placement="floating" required>
             <ion-select-option value="Male">Male</ion-select-option>
             <ion-select-option value="Female">Female</ion-select-option>
           </ion-select>
         </ion-item>
         @if (editForm.submitted && !member.gender) {
-          <ion-text color="danger" class="error-text">Gender is required</ion-text>
+        <ion-text color="danger" class="error-text">Gender is required</ion-text>
         }
 
         <!-- DOB -->
         <ion-item>
-          <ion-label position="floating">Date of Birth <span class="required">*</span></ion-label>
-          <ion-input type="date" [(ngModel)]="member.dateOfBirth" name="dateOfBirth" required></ion-input>
+          <ion-input type="date" [(ngModel)]="member.dateOfBirth" name="dateOfBirth" label="Date of Birth"
+            label-placement="floating" required></ion-input>
         </ion-item>
         @if (editForm.submitted && !member.dateOfBirth) {
-          <ion-text color="danger" class="error-text">Date of Birth is required</ion-text>
+        <ion-text color="danger" class="error-text">Date of Birth is required</ion-text>
         }
 
         <!-- Nationality -->
         <ion-item>
-          <ion-label  position="floating">Nationality <span class="required">*</span></ion-label>
-          <ion-select [(ngModel)]="member.nationality" name="nationality" required>
+          <ion-select [(ngModel)]="member.nationality" name="nationality" label="Nationality" label-placement="floating"
+            required>
             <ion-select-option value="Filipino">Filipino</ion-select-option>
             <ion-select-option value="American">American</ion-select-option>
             <ion-select-option value="Nigerian">Nigerian</ion-select-option>
@@ -85,13 +95,13 @@
           </ion-select>
         </ion-item>
         @if (editForm.submitted && !member.nationality) {
-          <ion-text color="danger" class="error-text">Nationality is required</ion-text>
+        <ion-text color="danger" class="error-text">Nationality is required</ion-text>
         }
 
         <!-- Civil Status -->
         <ion-item>
-          <ion-label  position="floating">Civil Status</ion-label>
-          <ion-select [(ngModel)]="member.civilStatus" name="civilStatus">
+          <ion-select [(ngModel)]="member.civilStatus" name="civilStatus" label="Civil Status"
+            label-placement="floating" required>
             <ion-select-option value="Single">Single</ion-select-option>
             <ion-select-option value="Married">Married</ion-select-option>
             <ion-select-option value="Widow">Widow</ion-select-option>
@@ -100,86 +110,84 @@
 
         <!-- Address -->
         <ion-item>
-          <ion-label position="floating">Address <span class="required">*</span></ion-label>
-          <ion-textarea auto-grow [(ngModel)]="member.address" name="address" required></ion-textarea>
+          <ion-textarea auto-grow [(ngModel)]="member.address" name="address" label="Address" label-placement="floating"
+            required></ion-textarea>
         </ion-item>
         @if (editForm.submitted && !member.address) {
-          <ion-text color="danger" class="error-text">Address is required</ion-text>
+        <ion-text color="danger" class="error-text">Address is required</ion-text>
         }
 
         <!-- Contact -->
         <ion-item>
-          <ion-label position="floating">Contact Number</ion-label>
-          <ion-input type="tel" [(ngModel)]="member.contactNumber" name="contactNumber"></ion-input>
+          <ion-input type="tel" [(ngModel)]="member.contactNumber" name="contactNumber" label="Contact Number"
+            label-placement="floating"></ion-input>
         </ion-item>
       </ion-list>
-<hr>
-       <!-- 🔹 CHURCH INFO -->
-     
-      <ion-list>
-         <ion-item-divider>
-        <ion-label>Church Info</ion-label>
-      </ion-item-divider>
+      <hr>
+      <!-- 🔹 CHURCH INFO -->
 
-        <ion-item>
-          <ion-label  position="floating">Baptism Date</ion-label>
-          <ion-input type="date" [(ngModel)]="member.baptismDate" name="baptismDate"></ion-input>
-        </ion-item>
-
-        <ion-item>
-          <ion-label  position="floating">Membership Date</ion-label>
-          <ion-input type="date" [(ngModel)]="member.membershipDate" name="membershipDate"></ion-input>
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="floating">Ministry</ion-label>
-          <ion-input [(ngModel)]="member.ministry" name="ministry"></ion-input>
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="floating">Care Group</ion-label>
-          <ion-input [(ngModel)]="member.careGroup" name="careGroup"></ion-input>
-        </ion-item>
-
-        <ion-item>
-          <ion-label position="floating">Roles</ion-label>
-          <ion-input [(ngModel)]="member.roles" name="roles"></ion-input>
-        </ion-item>
-      </ion-list>
-<hr>
-      <!-- 🔹 PARTICIPATION -->
-      
       <ion-list>
         <ion-item-divider>
-        <ion-label>Participation</ion-label>
-      </ion-item-divider>
+          <ion-label>Church Info</ion-label>
+        </ion-item-divider>
 
         <ion-item>
-          <ion-label position="floating">Occupation</ion-label>
-          <ion-input [(ngModel)]="member.occupation" name="occupation"></ion-input>
+          <ion-input type="date" [(ngModel)]="member.baptismDate" name="baptismDate" label="Baptism Date"
+            label-placement="floating"></ion-input>
         </ion-item>
 
         <ion-item>
-          <ion-label position="floating">Skills</ion-label>
-          <ion-input [(ngModel)]="member.skills" name="skills"></ion-input>
+          <ion-input type="date" [(ngModel)]="member.membershipDate" name="membershipDate" label="Membership Date"
+            label-placement="floating"></ion-input>
         </ion-item>
 
         <ion-item>
-          <ion-label position="floating">Volunteer Interests</ion-label>
-          <ion-input [(ngModel)]="member.volunteerInterests" name="volunteerInterests"></ion-input>
+          <ion-input [(ngModel)]="member.ministry" name="ministry" label="Ministry"
+            label-placement="floating"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input [(ngModel)]="member.caregroup" name="careGroup" label="Care Group"
+            label-placement="floating"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input [(ngModel)]="member.roles" name="roles" label="Roles" label-placement="floating"></ion-input>
         </ion-item>
       </ion-list>
-<hr>
-      <!-- 🔹 ADMIN -->
-    
+      <hr>
+      <!-- 🔹 PARTICIPATION -->
+
       <ion-list>
-          <ion-item-divider>
-        <ion-label>Admin</ion-label>
-      </ion-item-divider>
+        <ion-item-divider>
+          <ion-label>Participation</ion-label>
+        </ion-item-divider>
 
         <ion-item>
-          <ion-label position="floating">Notes</ion-label>
-          <ion-textarea auto-grow [(ngModel)]="member.notes" name="notes"></ion-textarea>
+          <ion-input [(ngModel)]="member.occupation" name="occupation" label="Occupation"
+            label-placement="floating"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input [(ngModel)]="member.skills" name="skills" label="Skills" label-placement="floating"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input [(ngModel)]="member.volunteerInterests" name="volunteerInterests" label="Volunteen Interests"
+            label-placement="floating"></ion-input>
+        </ion-item>
+      </ion-list>
+      <hr>
+      <!-- 🔹 ADMIN -->
+
+      <ion-list>
+        <ion-item-divider>
+          <ion-label>Admin</ion-label>
+        </ion-item-divider>
+
+        <ion-item>
+          <ion-textarea auto-grow [(ngModel)]="member.notes" name="notes" label="Remarks"
+            label-placement="floating"></ion-textarea>
         </ion-item>
 
         <ion-item>
@@ -199,7 +207,7 @@
       </div>
     </form>
 
-   
+
   </div>
 </ion-content>
 }

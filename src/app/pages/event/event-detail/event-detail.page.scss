@@ -1,0 +1,15 @@
+.profile-card {
+  margin: 0 auto; 
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 20px;
+  max-width: 600px;
+}
+
+ion-card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-align: left;
+  text-transform: uppercase;
+}

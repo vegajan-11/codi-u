@@ -1,6 +1,7 @@
 export class MemberModel {
   _id?: string;
   _rev?: string;
+  isPendingUpload?: boolean;
 
   // 🔹 Basic Info
   firstName!: string;
@@ -11,13 +12,12 @@ export class MemberModel {
   civilStatus?: string;
   address!: string;
   contactNumber?: string;
-  photoUrl?: string;
 
   // 🔹 Church Info
   baptismDate?: string;       // When baptized
   membershipDate?: string;    // When became a member
   ministry?: string;          // Worship, Youth, Outreach, etc.
-  careGroup?: string;         // Small group / cell group
+  caregroup?: string;         // Small group / cell group
   roles?: string[];           // e.g., Elder, Leader, Member
 
   // 🔹 Participation
@@ -28,6 +28,7 @@ export class MemberModel {
   // 🔹 Admin
   notes?: string;
   isActive: boolean = true;
+   photoBase64?: string;
 
   constructor(init?: Partial<MemberModel>) {
     Object.assign(this, init);

@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/events"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Event Details</ion-title>
+    <ion-buttons slot="end">
+        <ion-button fill="clear" (click)="openMenu($event)">
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+      <!-- <ion-button (click)="onEditEvent()" aria-label="Edit Event">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="onDeleteEvent()" aria-label="Delete Event">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="onViewAttendance()" aria-label="View Attendance">
+        <ion-icon name="reorder-four"></ion-icon>
+      </ion-button> -->
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Popover template -->
+<ion-popover #popover>
+  <ng-template>
+    <ion-list>
+      <ion-item button (click)="edit(); popover.dismiss()">Edit Event</ion-item>
+      <ion-item button (click)="delete(); popover.dismiss()">Delete Event</ion-item>
+      <ion-item button (click)="assignRFID(); popover.dismiss()">Show Attendance</ion-item>
+    </ion-list>
+  </ng-template>
+</ion-popover>
+
+  @if (event) {
+  <ion-card class="profile-card">
+    <ion-card-header>
+      <ion-card-title>{{ event.title }}</ion-card-title>
+      <ion-card-subtitle>
+        {{ event.date | date: 'longDate' }}
+
+        @if(event.time) {
+        <span>• {{ event.time }}</span>
+      }
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      @if (event.description) {
+      <ion-item lines="none">
+        <ion-label>Description</ion-label>
+        <p>{{ event.description }}</p>
+      </ion-item>
+      }
+      @if (event.location) {
+      <ion-item lines="none">
+        <ion-label>Location</ion-label>
+        <p>{{ event.location }}</p>
+      </ion-item>
+      }
+      @if (event.type) {
+      <ion-item lines="none">
+        <ion-label>Type</ion-label>
+        <p>{{ event.type }}</p>
+      </ion-item>
+      }
+      @if (event.speakers) {
+      <ion-item lines="none">
+        <ion-label>Speaker</ion-label>
+        <p>{{ event.speakers }}</p>
+      </ion-item>
+      }
+    </ion-card-content>
+  </ion-card>
+  }
+
+ 
+</ion-content>

@@ -1,8 +1,14 @@
 ion-item {
-  --background: transparent !important;
-  --ion-item-background: transparent !important;
-  color: var(--ion-color-dark);
+  // --background: transparent !important;
+  // --ion-item-background: transparent !important;
   font-size: .85rem;
+  --min-height: 14px;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+}
+ion-item ion-label {
+  margin:0;
+  padding: 0;
 }
 
 .display-value {

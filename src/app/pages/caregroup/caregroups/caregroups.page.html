@@ -1,0 +1,72 @@
+<ion-menu side="start" menuId="caregroupsMenu" contentId="main-content">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>Caregroups Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+
+    <ion-list>
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/add-caregroup" menuClose>
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          <ion-label>Add Caregroup</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/caregroups">
+          <ion-icon name="calendar" slot="start"></ion-icon>
+          <ion-label>All Caregroups</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <ion-menu-toggle auto-hide="true">
+        <ion-item routerLink="/tabs/export-caregroups">
+          <ion-icon name="download-outline" slot="start"></ion-icon>
+          <ion-label>Export Caregroups</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-header [translucent]="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button menu="caregroupsMenu"></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Caregroups</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <ion-header collapse="condense">
+      <ion-toolbar>
+        <ion-title size="large">caregroups</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <div class="searchbar-container" [class.hidden]="hideSearch">
+      <ion-searchbar placeholder="Search caregroups" (ionInput)="updateSearch($event.target.value || '')">
+      </ion-searchbar>
+    </div>
+    <ion-content (ionScroll)="onScroll($event)" scrollcaregroups="true">
+    <ion-grid>
+      <ion-row>
+         @for (caregroup of (filteredcaregroups$ | async); track caregroup._id) {
+        <ion-col size="12" size-md="6" size-lg="4">
+          <ion-card (click)="opencaregroupDetail(caregroup)" class="caregroup-card">
+            <ion-card-header>
+              <ion-card-title>{{ caregroup.groupName }}</ion-card-title>
+              <ion-card-subtitle>{{ caregroup.leader }}</ion-card-subtitle>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+    </ion-content>
+  </ion-content>
+</div>

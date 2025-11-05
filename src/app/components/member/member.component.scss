@@ -1,9 +1,12 @@
 .member-card {
-//   min-width: 280px; 
+  //   min-width: 280px;
   border-radius: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(144, 144, 189, 0.28);
   cursor: pointer;
   transition: transform 0.2s ease-in-out;
+  --background-color: var(--ion-item-background);
+  --color: var(--ion-text-color);
+  
 
   &:hover {
     transform: translateY(-3px);
@@ -25,6 +28,17 @@
     font-size: 0.8rem;
     color: var(--ion-color-dark);
   }
+   .chip {
+    font-size: 0.75rem;
+   border-radius: 10px;
+    padding:5px 10px;
+    line-height: 10px;
+    width:fit-content;
+    margin-top: 4px;
+    text-transform: capitalize;
+    background-color: #dcb13c;
+    color:  #0a0e28;
+  }
 }
 
 .avatar {
@@ -40,6 +54,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 200px; // adjust depending on card width
+  text-transform: capitalize;
+}
+
+.avatar-container{
+  margin-right: 12px;
 }
 
 .avatar-wrapper {
@@ -52,7 +71,7 @@
 }
 
 .fallback-icon {
-  font-size: 64px; 
+  font-size: 64px;
   color: var(--ion-color-medium);
 }
 
@@ -73,7 +92,6 @@ img.visible {
   opacity: 1;
 }
 
-
 // .avatar {
 //   display: flex;
 //   justify-content: center;
@@ -89,3 +107,26 @@ img.visible {
 // .photo-col{
 //     margin-right: 5px;
 // }
+.avatar-container {
+  position: relative;
+  display: inline-block;
+}
+
+.status-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  transform: translate(-25%, -25%); /* 👈 pulls the dot inside */
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.status-dot.active {
+  background-color: green;
+}
+
+.status-dot.inactive {
+  background-color: red;
+}

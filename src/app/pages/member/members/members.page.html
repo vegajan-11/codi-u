@@ -9,7 +9,7 @@
 
     <ion-list>
       <ion-menu-toggle auto-hide="true">
-        <ion-item routerLink="/tabs/add-member" menuClose>
+        <ion-item routerLink="/add-member" menuClose>
           <ion-icon name="person-add-outline" slot="start"></ion-icon>
           <ion-label>Add Member</ion-label>
         </ion-item>
@@ -38,7 +38,7 @@
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="true">
-        <ion-item routerLink="/tabs/export-members">
+        <ion-item  (click)="exportToPDF()">
           <ion-icon name="download-outline" slot="start"></ion-icon>
           <ion-label>Export Members</ion-label>
         </ion-item>
@@ -46,7 +46,7 @@
     </ion-list>
   </ion-content>
 </ion-menu>
-
+<div class="page-container">
 <div class="ion-page" id="members-content">
   <ion-header [translucent]="true">
     <ion-toolbar>
@@ -65,19 +65,21 @@
     </div>
 
     <!-- 🎂 Filter chip appears only if filter is active -->
-    <div *ngIf="activeFilter === 'birthday'" class="chip-container">
+    @if (activeFilter === 'birthday') {
+    <div class="chip-container">
       <ion-chip color="primary">
         <ion-label>Birthday Celebrants</ion-label>
         <ion-icon name="close-circle" (click)="clearFilter()"></ion-icon>
       </ion-chip>
     </div>
+    }
 
     <!-- Grid -->
     <ion-content (ionScroll)="onScroll($event)" scrollEvents="true">
       <ion-grid>
         <ion-row>
           @for (member of (filteredMembers$ | async); track member._id) {
-          <ion-col size="12" size-md="6" size-lg="4" size-xl="auto">
+          <ion-col class="member-col" >
             <app-member [member]="member"></app-member>
           </ion-col>
           }
@@ -92,4 +94,5 @@
     </ion-fab> -->
     </ion-content>
   </ion-content>
+</div>
 </div>

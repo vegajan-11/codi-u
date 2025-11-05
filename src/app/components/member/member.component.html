@@ -16,28 +16,36 @@
     <ion-icon name="person-circle-outline"></ion-icon>
   }
 </ion-avatar> -->
+          <div class="relative inline-block avatar-container">
+            <div class="avatar-wrapper">
+<div class="avatar-wrapper">
+  @if (!photoLoaded || !avatarUrl) {
+    <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
+  }
 
-          <div class="avatar-wrapper">
-            <!-- Icon shown if no photo or while photo not loaded -->
-            @if (!photoLoaded || !member.photoUrl) {
-            <ion-icon name="person-circle-outline" class="fallback-icon"></ion-icon>
-            }
-
-            <!-- Profile photo (with fade-in) -->
-            @if (member.photoUrl) {
-            <img [src]="member.photoUrl" alt="Profile photo" [class.visible]="photoLoaded" (load)="photoLoaded = true"
-              (error)="photoLoaded = false" />
-            }
+  @if (avatarUrl) {
+    <img
+      [src]="avatarUrl"
+      alt="Profile photo"
+      [class.visible]="photoLoaded"
+      (load)="photoLoaded = true"
+      (error)="photoLoaded = false"
+    />
+  }
+</div>
+            </div>
           </div>
         </ion-col>
 
         <!-- Info -->
         <ion-col size="auto" class="info-col">
           <h2 class="member-name">{{ member.firstName }} {{ member.lastName }}</h2>
-         <p>{{ member.dateOfBirth | date:'mediumDate' }}</p>
-          <p class="meta">
-            {{ member.gender }} • {{ member.nationality }}
-          </p>
+          <p>{{ member.dateOfBirth | date:'mediumDate' }}</p>
+          @if (member.caregroup) {
+          <div class="chip" color="tertiary">
+            {{ member.caregroup }}
+          </div>
+          }
         </ion-col>
       </ion-row>
     </ion-grid>
